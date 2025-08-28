@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conversor de Temperaturas</title>
+  <style>
+    /* Estilos base */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, #9586df, #2d235d);
+      color: #fff;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+
+    h1 {
+      font-size: 2.5em;
+      margin-top: 20px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-shadow: 2px 2px 6px #00000060;
+    }
+
+
+    .container {
+      margin: 10px auto;
+      padding: 20px;
+      max-width: 650px;
+      background: #9586df;
+      border-radius: 25px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+
+    /* Layout dos blocos de entrada */
+    .blocks-container {
+      display: flex;
+      flex-direction: row;
+      gap: 20px;
+    }
+
+
+    .block {
+      flex: 1;
+      padding: 20px;
+      background: #6152bd;
+      border-radius: 20px;
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.4);
+      text-align: left;
+    }
+
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+
+    /* Estilos do contêiner de botões */
+    .button-container {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+
+    /* Estilos dos botões */
+    .btn {
+      border: none;
+      width: 15em;
+      height: 5em;
+      border-radius: 3em;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 450ms ease-in-out;
+      font-weight: 600;
+      font-size: medium;
+    }
+   
+    .btn-converter {
+      background: #1C1A1C;
+      color: #AAAAAA;
+    }
+   
+    .btn-converter:hover {
+      background: linear-gradient(0deg, #A47CF3, #683FEA);
+      box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.4),
+        inset 0px -4px 0px 0px rgba(0, 0, 0, 0.2),
+        0px 0px 0px 4px rgba(255, 255, 255, 0.2),
+        0px 0px 180px 0px #9917FF;
+      transform: translateY(-2px);
+      color: white;
+    }
+
+
+    .sparkle {
+      fill: #AAAAAA;
+      transition: all 800ms ease;
+    }
+   
+    .btn-converter:hover .sparkle {
+      fill: white;
+      transform: scale(1.2);
+    }
+   
+    /* Estilos específicos para o botão de limpar */
+    .btn-limpar {
+        background: #5f45a1;
+        color: #fff;
+    }
+   
+    .btn-limpar:hover {
+        background: linear-gradient(0deg, #b8b1c4, #8f87a3);
+        box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.4),
+            inset 0px -4px 0px 0px rgba(0, 0, 0, 0.2),
+            0px 0px 0px 4px rgba(255, 255, 255, 0.2),
+            0px 0px 180px 0px #8f87a390;
+        transform: translateY(-2px);
+        color: white;
+    }
+
+
+    /* Estilos para input e select */
+    .field-wrapper {
+      position: relative;
+      margin-bottom: 20px;
+      width: 100%;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+
+    .styled-input,
+    .styled-select {
+      background-color: #010201;
+      border: none;
+      width: 98%;
+      height: 52px;
+      border-radius: 10px;
+      color: white;
+      padding-inline: 15px;
+      font-size: 1em;
+      outline: none;
+      box-sizing: border-box;
+      position: relative;
+      z-index: 2;
+    }
+   
+    .styled-input::placeholder {
+      color: #c0b9c0;
+    }
+
+
+    .styled-select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      cursor: pointer;
+      padding-right: 35px;
+    }
+
+
+    .glow,
+    .border,
+    .darkBorderBg,
+    .white {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      overflow: hidden;
+      z-index: 1;
+      border-radius: 12px;
+      transition: all 2s;
+    }
+
+
+    .glow {
+      width: 105%;
+      height: 250%;
+      filter: blur(30px);
+      opacity: 0.4;
+    }
+
+
+    .border {
+      width: 101%;
+      height: 105%;
+      filter: blur(0.5px);
+    }
+
+
+    .white {
+      width: 102%;
+      height: 110%;
+      filter: blur(2px);
+    }
+
+
+    .darkBorderBg {
+      width: 104%;
+      height: 115%;
+      filter: blur(3px);
+    }
+
+
+    .glow:before,
+    .border:before,
+    .white:before,
+    .darkBorderBg:before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(60deg);
+      width: 600px;
+      height: 600px;
+      background-repeat: no-repeat;
+      background-position: 0 0;
+      transition: all 2s;
+    }
+
+
+    .glow:before {
+      background-image: conic-gradient(#000, #402fb5 5%, #000 38%, #000 50%, #cf30aa 60%, #000 87%);
+    }
+
+
+    .border:before {
+      background-image: conic-gradient(#1c191c, #402fb5 5%, #1c191c 14%, #1c191c 50%, #cf30aa 60%, #1c191c 64%);
+    }
+
+
+    .white:before {
+      background-image: conic-gradient(rgba(0, 0, 0, 0) 0%, #a099d8, rgba(0, 0, 0, 0) 8%, rgba(0, 0, 0, 0) 50%, #dfa2da, rgba(0, 0, 0, 0) 58%);
+      filter: brightness(1.4);
+    }
+
+
+    .darkBorderBg:before {
+      background-image: conic-gradient(rgba(0, 0, 0, 0), #18116a, rgba(0, 0, 0, 0) 10%, rgba(0, 0, 0, 0) 50%, #6e1b60, rgba(0, 0, 0, 0) 60%);
+    }
+
+
+    .field-wrapper:hover .glow:before { transform: translate(-50%, -50%) rotate(-120deg); }
+    .field-wrapper:hover .border:before { transform: translate(-50%, -50%) rotate(-110deg); }
+    .field-wrapper:hover .white:before { transform: translate(-50%, -50%) rotate(-97deg); }
+    .field-wrapper:hover .darkBorderBg:before { transform: translate(-50%, -50%) rotate(-98deg); }
+
+
+    .field-wrapper:focus-within .glow:before { transform: translate(-50%, -50%) rotate(420deg); }
+    .field-wrapper:focus-within .border:before { transform: translate(-50%, -50%) rotate(430deg); }
+    .field-wrapper:focus-within .white:before { transform: translate(-50%, -50%) rotate(443deg); }
+    .field-wrapper:focus-within .darkBorderBg:before { transform: translate(-50%, -50%) rotate(442deg); }
+
+
+    /* Estilos do POPUP */
+    #popup {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+
+    .popup-content {
+      background: #6152bd;
+      padding: 25px;
+      border-radius: 20px;
+      max-width: 400px;
+      width: 80%;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      position: relative; /* Necessário para posicionar o botão de fechar */
+    }
+
+
+    .popup-content h2 {
+      margin-top: 0;
+      font-weight: 600;
+      border-bottom: 2px solid #a099d8;
+      padding-bottom: 10px;
+    }
+
+
+    .popup-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+
+    .popup-content th,
+    .popup-content td {
+      padding: 12px 8px;
+      border-bottom: 1px solid #ffffff50;
+    }
+
+
+    .popup-content th {
+      background: #9586df;
+      font-weight: bold;
+      border-bottom: none;
+    }
+
+
+    /* Estilos para o novo botão de fechar */
+    .close-button {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #9586df;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      font-size: 1.2em;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    }
+   
+    .close-button:hover {
+      background: #a47cf3;
+      transform: scale(1.1);
+    }
+   
+    /* Responsividade */
+    @media (max-width: 768px) {
+      .blocks-container {
+        flex-direction: column;
+      }
+      .container {
+        margin: 20px;
+        padding: 15px;
+      }
+      h1 {
+        font-size: 2em;
+      }
+    }
+  </style>
+</head>
+
+
+<body>
+  <h1>Conversor de Temperaturas</h1>
+
+
+  <div class="container">
+    <div class="blocks-container">
+      <div class="block">
+        <label for="valor">Temperatura:</label>
+        <div class="field-wrapper">
+          <div class="glow"></div>
+          <div class="darkBorderBg"></div>
+          <div class="white"></div>
+          <div class="border"></div>
+          <input type="number" id="valor" placeholder="Insira o valor" class="styled-input" />
+        </div>
+        <label for="de">Converter de:</label>
+        <div class="field-wrapper">
+          <div class="glow"></div>
+          <div class="darkBorderBg"></div>
+          <div class="white"></div>
+          <div class="border"></div>
+          <select id="de" class="styled-select">
+            <option value="C">Celsius</option>
+            <option value="F">Fahrenheit</option>
+            <option value="K">Kelvin</option>
+            <option value="Pm">Promécio</option>
+          </select>
+        </div>
+        <label for="para">Converter para:</label>
+        <div class="field-wrapper">
+          <div class="glow"></div>
+          <div class="darkBorderBg"></div>
+          <div class="white"></div>
+          <div class="border"></div>
+          <select id="para" class="styled-select">
+            <option value="all">Todas</option>
+            <option value="C">Celsius</option>
+            <option value="F">Fahrenheit</option>
+            <option value="K">Kelvin</option>
+            <option value="Pm">Promécio</option>
+          </select>
+        </div>
+      </div>
+      <div class="block">
+        <label for="nomeEscala">Nome da Escala:</label>
+        <div class="field-wrapper">
+          <div class="glow"></div>
+          <div class="darkBorderBg"></div>
+          <div class="white"></div>
+          <div class="border"></div>
+          <input type="text" id="nomeEscala" placeholder="Nome da nova escala" class="styled-input" />
+        </div>
+        <label for="siglaEscala">Sigla:</label>
+        <div class="field-wrapper">
+          <div class="glow"></div>
+          <div class="darkBorderBg"></div>
+          <div class="white"></div>
+          <div class="border"></div>
+          <input type="text" id="siglaEscala" placeholder="Sigla (ex: X)" class="styled-input" />
+        </div>
+        <label for="fusao">Ponto de Fusão (°X):</label>
+        <div class="field-wrapper">
+          <div class="glow"></div>
+          <div class="darkBorderBg"></div>
+          <div class="white"></div>
+          <div class="border"></div>
+          <input type="number" id="fusao" placeholder="Ex: 25" class="styled-input" />
+        </div>
+        <label for="ebulicao">Ponto de Ebulição (°X):</label>
+        <div class="field-wrapper">
+          <div class="glow"></div>
+          <div class="darkBorderBg"></div>
+          <div class="white"></div>
+          <div class="border"></div>
+          <input type="number" id="ebulicao" placeholder="Ex: 100" class="styled-input" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="button-container">
+    <button class="btn btn-converter" onclick="converter()">
+      Converter
+    </button>
+    <button class="btn btn-limpar" onclick="limparCampos()">
+      Limpar
+    </button>
+  </div>
+
+
+  <!-- POPUP -->
+  <div id="popup">
+    <div class="popup-content">
+      <button class="close-button" onclick="document.getElementById('popup').style.display='none'">×</button>
+      <h2>Resultado da Conversão</h2>
+      <div id="resultado"></div>
+    </div>
+  </div>
+
+
+  <script>
+    function toCelsius(v, from, fusao, ebulicao) {
+      if (from === 'C') return v;
+      if (from === 'F') return (v - 32) * 5 / 9;
+      if (from === 'K') return v - 273.15;
+      if (from === 'Pm') return (v - 1042) * 100 / (3000 - 1042);
+      if (from === 'X' && isFinite(fusao) && isFinite(ebulicao) && ebulicao !== fusao) {
+        return ((v - fusao) * 100 / (ebulicao - fusao));
+      }
+      return NaN;
+    }
+
+
+    function fromCelsius(c, to, fusao, ebulicao) {
+      if (to === 'C') return c;
+      if (to === 'F') return (c * 9 / 5) + 32;
+      if (to === 'K') return c + 273.15;
+      if (to === 'Pm') return (c * (3000 - 1042) / 100) + 1042;
+      if (to === 'X' && isFinite(fusao) && isFinite(ebulicao) && ebulicao !== fusao) {
+        return (c * (ebulicao - fusao) / 100) + fusao;
+      }
+      return NaN;
+    }
+
+
+    function mostrarPopup(html) {
+      document.getElementById('resultado').innerHTML = html;
+      document.getElementById('popup').style.display = 'flex';
+    }
+
+
+    function converter() {
+      const valor = parseFloat(document.getElementById('valor').value);
+      const de = document.getElementById('de').value;
+      const para = document.getElementById('para').value;
+      const nome = document.getElementById('nomeEscala').value;
+      const sigla = document.getElementById('siglaEscala').value;
+      const fusao = parseFloat(document.getElementById('fusao').value);
+      const ebulicao = parseFloat(document.getElementById('ebulicao').value);
+
+
+      const celsius = toCelsius(valor, de, fusao, ebulicao);
+
+
+      const escalas = ['C', 'F', 'K', 'X'];
+      let resultado = "<table><tr><th>Escala</th><th>Valor</th></tr>";
+
+
+      if (para === 'all') {
+        escalas.forEach(function (esc) {
+          if (esc === de) return;
+          const valorConvertido = fromCelsius(celsius, esc, fusao, ebulicao);
+          if (!isNaN(valorConvertido)) {
+            const label = esc === 'X' ? `${nome} (${sigla})` : esc;
+            resultado += `<tr><td>${label}</td><td>${valorConvertido.toFixed(2)}</td></tr>`;
+          }
+        });
+      } else {
+        const valorConvertido = fromCelsius(celsius, para, fusao, ebulicao);
+        const label = para === 'X' ? `${nome} (${sigla})` : para;
+        if (!isNaN(valorConvertido)) {
+          resultado += `<tr><td>${label}</td><td>${valorConvertido.toFixed(2)}</td></tr>`;
+        } else {
+          resultado += `<tr><td>Erro</td><td>Conversão inválida</td></tr>`;
+        }
+      }
+
+
+      resultado += "</table>";
+      mostrarPopup(resultado);
+    }
+   
+    function limparCampos() {
+        document.getElementById('valor').value = '';
+        document.getElementById('nomeEscala').value = '';
+        document.getElementById('siglaEscala').value = '';
+        document.getElementById('fusao').value = '';
+        document.getElementById('ebulicao').value = '';
+        document.getElementById('popup').style.display = 'none';
+    }
+  </script>
+</body>
+
+
+</html>
+
+
+
+
+
